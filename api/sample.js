@@ -1,7 +1,6 @@
 'use strict';
 
-const fs = require('fs');
-const path = require('path');
+const sampleData = require('../data/sample.json');
 
 module.exports = function handler(req, res) {
     res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -14,24 +13,6 @@ module.exports = function handler(req, res) {
         return res.end(JSON.stringify({ error: 'Method Not Allowed' }));
     }
 
-    const candidates = [
-        path.join(process.cwd(), 'data', 'sample.json'),
-        path.join(process.cwd(), 'frontend', 'sample.json')
-    ];
-
-    for (const filePath of candidates) {
-        if (fs.existsSync(filePath)) {
-            try {
-                const content = fs.readFileSync(filePath, 'utf8');
-                res.statusCode = 200;
-                return res.end(content);
-            } catch (err) {
-                res.statusCode = 500;
-                return res.end(JSON.stringify({ error: 'Failed to read sample configuration' }));
-            }
-        }
-    }
-
-    res.statusCode = 404;
-    return res.end(JSON.stringify({ error: 'Sample file not found' }));
+    res.statusCode = 200;
+    return res.end(JSON.stringify(sampleData));
 };

@@ -497,7 +497,12 @@ function loadGraphicEraSampleData() {
     fetch('/api/sample')
         .then(response => {
             if (!response.ok) {
-                throw new Error(`Server returned ${response.status}`);
+                return fetch('/sample.json').then(fallbackResponse => {
+                    if (!fallbackResponse.ok) {
+                        throw new Error(`Server returned ${response.status}`);
+                    }
+                    return fallbackResponse.json();
+                });
             }
             return response.json();
         })
@@ -723,7 +728,7 @@ function handleFormSubmit(event) {
 
     getElement('#loading').classList.remove('hidden');
 
-    fetch('/generate', {
+    fetch('/api/generate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(config)
