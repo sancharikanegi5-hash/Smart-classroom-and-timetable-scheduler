@@ -1,36 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smart Timetable Scheduler - College Academic System</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230369a1'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-size='28' font-weight='bold'%3ETT%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <!-- ============ TOP INSTITUTIONAL APP HEADER ============ -->
     <header class="app-header">
         <div class="header-left">
-            <span class="app-logo-badge">CSE</span>
+            <span class="app-logo-badge"></span>
             <div class="app-title-group">
                 <h1 class="app-title">Smart Timetable Scheduler</h1>
                 <span class="app-subtitle">College Academic Timetable &amp; Classroom Management System</span>
             </div>
         </div>
         <div class="header-right">
-            <button type="button" class="btn btn-header btn-sample" onclick="loadSampleDataWithConfirmation()" title="Load Graphic Era reference sample data">
+            <button type="button" class="btn btn-header btn-sample" onclick="loadSampleDataWithConfirmation()"
+                title="Load Graphic Era reference sample data">
                 Load Sample Data
             </button>
-            <button type="button" class="btn btn-header" onclick="saveConfigToFile()" title="Save configuration to JSON file">
+            <button type="button" class="btn btn-header" onclick="saveConfigToFile()"
+                title="Save configuration to JSON file">
                 Save Config
             </button>
             <label class="btn btn-header" title="Load configuration from JSON file">
                 Load Config
-                <input type="file" id="load-config-file" accept=".json" style="display:none;" onchange="loadConfigFromFile(this)">
+                <input type="file" id="load-config-file" accept=".json" style="display:none;"
+                    onchange="loadConfigFromFile(this)">
             </label>
-            <a href="/Smart-classroom-and-timetable-scheduler.zip" class="btn btn-header btn-zip" download title="Download full source code ZIP">
-                Download ZIP
-            </a>
         </div>
     </header>
 
@@ -39,7 +43,8 @@
 
         <!-- NAVIGATION TAB BAR -->
         <nav class="portal-nav-tabs">
-            <button type="button" class="nav-tab active" data-tab="tab-institution" onclick="switchPortalTab('tab-institution')">
+            <button type="button" class="nav-tab active" data-tab="tab-institution"
+                onclick="switchPortalTab('tab-institution')">
                 1. Institution &amp; Timings
             </button>
             <button type="button" class="nav-tab" data-tab="tab-sections" onclick="switchPortalTab('tab-sections')">
@@ -54,10 +59,12 @@
             <button type="button" class="nav-tab" data-tab="tab-subjects" onclick="switchPortalTab('tab-subjects')">
                 5. Subjects Master <span id="badge-subjects" class="tab-badge">0</span>
             </button>
-            <button type="button" class="nav-tab" data-tab="tab-assignments" onclick="switchPortalTab('tab-assignments')">
+            <button type="button" class="nav-tab" data-tab="tab-assignments"
+                onclick="switchPortalTab('tab-assignments')">
                 6. Class Assignments <span id="badge-assignments" class="tab-badge">0</span>
             </button>
-            <button type="button" class="nav-tab" data-tab="tab-view" id="nav-tab-view" onclick="switchPortalTab('tab-view')">
+            <button type="button" class="nav-tab" data-tab="tab-view" id="nav-tab-view"
+                onclick="switchPortalTab('tab-view')">
                 7. View Timetable
             </button>
         </nav>
@@ -70,17 +77,21 @@
                 <div class="panel-box">
                     <div class="panel-heading">
                         <h2>1. Institution &amp; Schedule Parameters</h2>
-                        <span class="panel-desc">Configure college identity, academic session, working days, and period timings.</span>
+                        <span class="panel-desc">Configure college identity, academic session, working days, and period
+                            timings.</span>
                     </div>
 
                     <div class="form-grid">
                         <div class="form-field field-col-2">
                             <label for="universityName">College / University Name <span class="req">*</span></label>
-                            <input type="text" id="universityName" placeholder="e.g. Graphic Era Hill University / Delhi Technological University" required>
+                            <input type="text" id="universityName"
+                                placeholder="e.g. Graphic Era Hill University / Delhi Technological University"
+                                required>
                         </div>
                         <div class="form-field field-col-2">
                             <label for="departmentName">Department Name <span class="req">*</span></label>
-                            <input type="text" id="departmentName" placeholder="e.g. Department of Computer Science &amp; Engineering" required>
+                            <input type="text" id="departmentName"
+                                placeholder="e.g. Department of Computer Science &amp; Engineering" required>
                         </div>
                         <div class="form-field">
                             <label for="courseName">Course Name</label>
@@ -129,7 +140,8 @@
                     </div>
 
                     <div class="panel-footer-actions">
-                        <button type="button" class="btn btn-secondary" onclick="switchPortalTab('tab-sections')">Next: Sections &rarr;</button>
+                        <button type="button" class="btn btn-secondary" onclick="switchPortalTab('tab-sections')">Next:
+                            Sections &rarr;</button>
                     </div>
                 </div>
             </section>
@@ -140,7 +152,8 @@
                     <div class="panel-heading">
                         <div class="heading-text">
                             <h2>2. Section Management</h2>
-                            <span class="panel-desc">Add sections/batches to schedule simultaneously. C++ scheduler prevents conflicts across all sections.</span>
+                            <span class="panel-desc">Add sections/batches to schedule simultaneously. C++ scheduler
+                                prevents conflicts across all sections.</span>
                         </div>
                         <button type="button" class="btn btn-action" onclick="addSectionRow()">+ Add Section</button>
                     </div>
@@ -162,8 +175,10 @@
                     </div>
 
                     <div class="panel-footer-actions">
-                        <button type="button" class="btn btn-secondary" onclick="switchPortalTab('tab-institution')">&larr; Back</button>
-                        <button type="button" class="btn btn-primary" onclick="switchPortalTab('tab-faculty')">Next: Faculty &rarr;</button>
+                        <button type="button" class="btn btn-secondary"
+                            onclick="switchPortalTab('tab-institution')">&larr; Back</button>
+                        <button type="button" class="btn btn-primary" onclick="switchPortalTab('tab-faculty')">Next:
+                            Faculty &rarr;</button>
                     </div>
                 </div>
             </section>
@@ -174,7 +189,8 @@
                     <div class="panel-heading">
                         <div class="heading-text">
                             <h2>3. Faculty Management</h2>
-                            <span class="panel-desc">Register teachers and professors. The scheduler prevents double-booking any teacher across sections.</span>
+                            <span class="panel-desc">Register teachers and professors. The scheduler prevents
+                                double-booking any teacher across sections.</span>
                         </div>
                         <button type="button" class="btn btn-action" onclick="addFacultyRow()">+ Add Faculty</button>
                     </div>
@@ -194,8 +210,10 @@
                     </div>
 
                     <div class="panel-footer-actions">
-                        <button type="button" class="btn btn-secondary" onclick="switchPortalTab('tab-sections')">&larr; Back</button>
-                        <button type="button" class="btn btn-primary" onclick="switchPortalTab('tab-rooms')">Next: Rooms &rarr;</button>
+                        <button type="button" class="btn btn-secondary" onclick="switchPortalTab('tab-sections')">&larr;
+                            Back</button>
+                        <button type="button" class="btn btn-primary" onclick="switchPortalTab('tab-rooms')">Next: Rooms
+                            &rarr;</button>
                     </div>
                 </div>
             </section>
@@ -206,9 +224,11 @@
                     <div class="panel-heading">
                         <div class="heading-text">
                             <h2>4. Classroom &amp; Laboratory Management</h2>
-                            <span class="panel-desc">Register lecture rooms and practical labs. The scheduler prevents room collisions across all sections.</span>
+                            <span class="panel-desc">Register lecture rooms and practical labs. The scheduler prevents
+                                room collisions across all sections.</span>
                         </div>
-                        <button type="button" class="btn btn-action" onclick="addRoomRow()">+ Add Classroom / Lab</button>
+                        <button type="button" class="btn btn-action" onclick="addRoomRow()">+ Add Classroom /
+                            Lab</button>
                     </div>
 
                     <div class="table-container">
@@ -226,8 +246,10 @@
                     </div>
 
                     <div class="panel-footer-actions">
-                        <button type="button" class="btn btn-secondary" onclick="switchPortalTab('tab-faculty')">&larr; Back</button>
-                        <button type="button" class="btn btn-primary" onclick="switchPortalTab('tab-subjects')">Next: Subjects &rarr;</button>
+                        <button type="button" class="btn btn-secondary" onclick="switchPortalTab('tab-faculty')">&larr;
+                            Back</button>
+                        <button type="button" class="btn btn-primary" onclick="switchPortalTab('tab-subjects')">Next:
+                            Subjects &rarr;</button>
                     </div>
                 </div>
             </section>
@@ -260,8 +282,10 @@
                     </div>
 
                     <div class="panel-footer-actions">
-                        <button type="button" class="btn btn-secondary" onclick="switchPortalTab('tab-rooms')">&larr; Back</button>
-                        <button type="button" class="btn btn-primary" onclick="switchPortalTab('tab-assignments')">Next: Assignments &rarr;</button>
+                        <button type="button" class="btn btn-secondary" onclick="switchPortalTab('tab-rooms')">&larr;
+                            Back</button>
+                        <button type="button" class="btn btn-primary" onclick="switchPortalTab('tab-assignments')">Next:
+                            Assignments &rarr;</button>
                     </div>
                 </div>
             </section>
@@ -272,9 +296,11 @@
                     <div class="panel-heading">
                         <div class="heading-text">
                             <h2>6. Class Assignments (Subject &times; Section &times; Faculty)</h2>
-                            <span class="panel-desc">Assign subjects, sections, and faculty. Suitable Classrooms and Laboratories are automatically assigned by the C++ scheduler.</span>
+                            <span class="panel-desc">Assign subjects, sections, and faculty. Suitable Classrooms and
+                                Laboratories are automatically assigned by the C++ scheduler.</span>
                         </div>
-                        <button type="button" class="btn btn-action" onclick="addAssignmentRow()">+ Add Assignment</button>
+                        <button type="button" class="btn btn-action" onclick="addAssignmentRow()">+ Add
+                            Assignment</button>
                     </div>
 
                     <div class="table-container">
@@ -311,9 +337,12 @@
                             <div id="section-tabs" class="tabs-list"></div>
                         </div>
                         <div class="view-action-buttons">
-                            <button type="button" class="btn btn-primary" onclick="printCurrentTimetable()">Print Current Section</button>
-                            <button type="button" class="btn btn-secondary" onclick="printAllTimetables()">Print All Sections</button>
-                            <button type="button" class="btn btn-secondary" onclick="switchPortalTab('tab-assignments')">Edit Config</button>
+                            <button type="button" class="btn btn-primary" onclick="printCurrentTimetable()">Print
+                                Current Section</button>
+                            <button type="button" class="btn btn-secondary" onclick="printAllTimetables()">Print All
+                                Sections</button>
+                            <button type="button" class="btn btn-secondary"
+                                onclick="switchPortalTab('tab-assignments')">Edit Config</button>
                         </div>
                     </div>
 
@@ -324,7 +353,8 @@
                         <div id="rendered-timetable-content">
                             <div class="placeholder-notice">
                                 <p>No timetable generated yet.</p>
-                                <p>Configure your sections and assignments, then click <strong>"Generate Conflict-Free Timetable"</strong>.</p>
+                                <p>Configure your sections and assignments, then click <strong>"Generate Conflict-Free
+                                        Timetable"</strong>.</p>
                             </div>
                         </div>
                     </div>
@@ -354,5 +384,5 @@
 
     <script src="script.js"></script>
 </body>
-</html>
 
+</html>

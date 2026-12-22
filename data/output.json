@@ -2,10 +2,30 @@
   "success": true,
   "universityName": "Graphic Era Hill University",
   "departmentName": "DEPARTMENT OF COMPUTER SCIENCE & ENGINEERING",
+  "courseName": "B.Tech C.S.E",
+  "academicYear": "2026-27",
+  "semester": "",
   "wefDate": "13-07-2026",
-  "timeSlots": ["08:00 -\n08:55", "08:55 -\n09:50", "10:10 -\n11:05", "11:05 -\n12:00", "12:00 -\n12:55", "12:55 -\n01:50", "02:10 -\n03:05", "03:05 -\n04:00"],
+  "workingDays": 5,
+  "periodsPerDay": 8,
   "breakAfterPeriod": 6,
-  "days": ["MON", "TUE", "WED", "THU", "FRI"],
+  "timeSlots": [
+    "08:00 -\n08:55",
+    "08:55 -\n09:50",
+    "10:10 -\n11:05",
+    "11:05 -\n12:00",
+    "12:00 -\n12:55",
+    "12:55 -\n01:50",
+    "02:10 -\n03:05",
+    "03:05 -\n04:00"
+  ],
+  "days": [
+    "MON",
+    "TUE",
+    "WED",
+    "THU",
+    "FRI"
+  ],
   "sections": [
     {
       "sectionName": "A",
@@ -14,20 +34,299 @@
       "studentStrength": 60,
       "classCoordinator": "Dr. Vikrant Sharma",
       "timetable": [
-        [{"subjectCode": "PCS 302", "subjectName": "Data Structures Lab", "facultyName": "Dr. Vikrant Sharma", "roomName": "209 (LAB)", "isLab": true, "category": "LABS", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "PCS 302", "subjectName": "Data Structures Lab", "facultyName": "Dr. Vikrant Sharma", "roomName": "209 (LAB)", "isLab": true, "category": "LABS", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "PCS 307", "subjectName": "OOPS with C++ Lab", "facultyName": "Dr. Prateek Srivastava", "roomName": "209 (LAB)", "isLab": true, "category": "LABS", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "PCS 307", "subjectName": "OOPS with C++ Lab", "facultyName": "Dr. Prateek Srivastava", "roomName": "209 (LAB)", "isLab": true, "category": "LABS", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "TCS 302", "subjectName": "Data Structures with C", "facultyName": "Dr. Siddhant Thapliyal", "roomName": "124 (LT)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "TCS 307", "subjectName": "Object Oriented Programming with C++", "facultyName": "Dr. Prateek Srivastava", "roomName": "106 (LT)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, null, {"subjectCode": "TCS 308", "subjectName": "Logic Design and Computer Organization", "facultyName": "Dr. V.P. Dubey", "roomName": "124 (LT)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}],
-        [{"subjectCode": "TCS 302", "subjectName": "Data Structures with C", "facultyName": "Dr. Siddhant Thapliyal", "roomName": "106 (LT)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "XCS 301", "subjectName": "Career Skills-I", "facultyName": "Mr. Gaurav Dobriyal", "roomName": "106 (LT)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "TMA 316", "subjectName": "Discrete Structures and Combinatorics", "facultyName": "Dr. Makrand Dhyani", "roomName": "106 (LT)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "TCS 308", "subjectName": "Logic Design and Computer Organization", "facultyName": "Dr. V.P. Dubey", "roomName": "106 (LT)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "TCS 307", "subjectName": "Object Oriented Programming with C++", "facultyName": "Dr. Prateek Srivastava", "roomName": "124 (LT)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, null, null, null],
-        [{"subjectCode": "TCS 302", "subjectName": "Data Structures with C", "facultyName": "Dr. Siddhant Thapliyal", "roomName": "106 (LT)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "XCS 301", "subjectName": "Career Skills-I", "facultyName": "Mr. Gaurav Dobriyal", "roomName": "106 (LT)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "TMA 316", "subjectName": "Discrete Structures and Combinatorics", "facultyName": "Dr. Makrand Dhyani", "roomName": "106 (LT)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "TCS 308", "subjectName": "Logic Design and Computer Organization", "facultyName": "Dr. V.P. Dubey", "roomName": "124 (LT)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "TCS 307", "subjectName": "Object Oriented Programming with C++", "facultyName": "Dr. Prateek Srivastava", "roomName": "529(Audi)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, null, null, null],
-        [{"subjectCode": "TMA 316", "subjectName": "Discrete Structures and Combinatorics", "facultyName": "Dr. Makrand Dhyani", "roomName": "106 (LT)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "TCS 302", "subjectName": "Data Structures with C", "facultyName": "Dr. Siddhant Thapliyal", "roomName": "529(Audi)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, null, null, null, null, null, null],
-        [null, null, null, null, null, null, null, null]
+        [
+          {
+            "subjectCode": "PCS 302",
+            "subjectName": "Data Structures Lab",
+            "facultyName": "Dr. Vikrant Sharma",
+            "roomName": "209 (LAB)",
+            "isLab": true,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "LABS"
+          },
+          {
+            "subjectCode": "PCS 302",
+            "subjectName": "Data Structures Lab",
+            "facultyName": "Dr. Vikrant Sharma",
+            "roomName": "209 (LAB)",
+            "isLab": true,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "LABS"
+          },
+          {
+            "subjectCode": "TCS 302",
+            "subjectName": "Data Structures with C",
+            "facultyName": "Dr. Siddhant Thapliyal",
+            "roomName": "116 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          {
+            "subjectCode": "TMA 316",
+            "subjectName": "Discrete Structures and Combinatorics",
+            "facultyName": "Dr. Makrand Dhyani",
+            "roomName": "123 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          {
+            "subjectCode": "PCS 307",
+            "subjectName": "OOPS with C++ Lab",
+            "facultyName": "Dr. Prateek Srivastava",
+            "roomName": "209 (LAB)",
+            "isLab": true,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "LABS"
+          },
+          {
+            "subjectCode": "PCS 307",
+            "subjectName": "OOPS with C++ Lab",
+            "facultyName": "Dr. Prateek Srivastava",
+            "roomName": "209 (LAB)",
+            "isLab": true,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "LABS"
+          },
+          {
+            "subjectCode": "TCS 308",
+            "subjectName": "Logic Design and Computer Organization",
+            "facultyName": "Dr. V.P. Dubey",
+            "roomName": "116 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          {
+            "subjectCode": "TMA 316",
+            "subjectName": "Discrete Structures and Combinatorics",
+            "facultyName": "Dr. Makrand Dhyani",
+            "roomName": "116 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          {
+            "subjectCode": "TCS 302",
+            "subjectName": "Data Structures with C",
+            "facultyName": "Dr. Siddhant Thapliyal",
+            "roomName": "116 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          {
+            "subjectCode": "TCS 307",
+            "subjectName": "Object Oriented Programming with C++",
+            "facultyName": "Dr. Prateek Srivastava",
+            "roomName": "123 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          {
+            "subjectCode": "TCS 308",
+            "subjectName": "Logic Design and Computer Organization",
+            "facultyName": "Dr. V.P. Dubey",
+            "roomName": "116 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          {
+            "subjectCode": "XCS 301",
+            "subjectName": "Career Skills-I",
+            "facultyName": "Mr. Gaurav Dobriyal",
+            "roomName": "116 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          {
+            "subjectCode": "TCS 302",
+            "subjectName": "Data Structures with C",
+            "facultyName": "Dr. Siddhant Thapliyal",
+            "roomName": "116 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          {
+            "subjectCode": "TCS 307",
+            "subjectName": "Object Oriented Programming with C++",
+            "facultyName": "Dr. Prateek Srivastava",
+            "roomName": "123 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          {
+            "subjectCode": "TCS 308",
+            "subjectName": "Logic Design and Computer Organization",
+            "facultyName": "Dr. V.P. Dubey",
+            "roomName": "116 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          {
+            "subjectCode": "XCS 301",
+            "subjectName": "Career Skills-I",
+            "facultyName": "Mr. Gaurav Dobriyal",
+            "roomName": "116 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          {
+            "subjectCode": "TCS 302",
+            "subjectName": "Data Structures with C",
+            "facultyName": "Dr. Siddhant Thapliyal",
+            "roomName": "116 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          {
+            "subjectCode": "TCS 307",
+            "subjectName": "Object Oriented Programming with C++",
+            "facultyName": "Dr. Prateek Srivastava",
+            "roomName": "123 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          {
+            "subjectCode": "TMA 316",
+            "subjectName": "Discrete Structures and Combinatorics",
+            "facultyName": "Dr. Makrand Dhyani",
+            "roomName": "116 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
       ],
       "subjects": [
-        {"subjectCode": "TCS 302", "subjectName": "Data Structures with C", "facultyName": "Dr. Siddhant Thapliyal", "roomName": "124 (LT)", "duration": 4, "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""},
-        {"subjectCode": "TCS 307", "subjectName": "Object Oriented Programming with C++", "facultyName": "Dr. Prateek Srivastava", "roomName": "106 (LT)", "duration": 3, "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""},
-        {"subjectCode": "TCS 308", "subjectName": "Logic Design and Computer Organization", "facultyName": "Dr. V.P. Dubey", "roomName": "124 (LT)", "duration": 3, "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""},
-        {"subjectCode": "TMA 316", "subjectName": "Discrete Structures and Combinatorics", "facultyName": "Dr. Makrand Dhyani", "roomName": "106 (LT)", "duration": 3, "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""},
-        {"subjectCode": "XCS 301", "subjectName": "Career Skills-I", "facultyName": "Mr. Gaurav Dobriyal", "roomName": "106 (LT)", "duration": 2, "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""},
-        {"subjectCode": "PCS 302", "subjectName": "Data Structures Lab", "facultyName": "Dr. Vikrant Sharma", "roomName": "209 (LAB)", "duration": 2, "isLab": true, "category": "LABS", "isCombined": false, "combinedLabel": ""},
-        {"subjectCode": "PCS 307", "subjectName": "OOPS with C++ Lab", "facultyName": "Dr. Prateek Srivastava", "roomName": "209 (LAB)", "duration": 2, "isLab": true, "category": "LABS", "isCombined": false, "combinedLabel": ""}
+        {
+          "subjectCode": "PCS 302",
+          "subjectName": "Data Structures Lab",
+          "facultyName": "Dr. Vikrant Sharma",
+          "roomName": "209 (LAB)",
+          "isLab": true,
+          "isCombined": false,
+          "combinedLabel": "",
+          "category": "LABS"
+        },
+        {
+          "subjectCode": "TCS 302",
+          "subjectName": "Data Structures with C",
+          "facultyName": "Dr. Siddhant Thapliyal",
+          "roomName": "116 (CR)",
+          "isLab": false,
+          "isCombined": false,
+          "combinedLabel": "",
+          "category": "CORE"
+        },
+        {
+          "subjectCode": "TMA 316",
+          "subjectName": "Discrete Structures and Combinatorics",
+          "facultyName": "Dr. Makrand Dhyani",
+          "roomName": "123 (CR)",
+          "isLab": false,
+          "isCombined": false,
+          "combinedLabel": "",
+          "category": "CORE"
+        },
+        {
+          "subjectCode": "PCS 307",
+          "subjectName": "OOPS with C++ Lab",
+          "facultyName": "Dr. Prateek Srivastava",
+          "roomName": "209 (LAB)",
+          "isLab": true,
+          "isCombined": false,
+          "combinedLabel": "",
+          "category": "LABS"
+        },
+        {
+          "subjectCode": "TCS 308",
+          "subjectName": "Logic Design and Computer Organization",
+          "facultyName": "Dr. V.P. Dubey",
+          "roomName": "116 (CR)",
+          "isLab": false,
+          "isCombined": false,
+          "combinedLabel": "",
+          "category": "CORE"
+        },
+        {
+          "subjectCode": "TCS 307",
+          "subjectName": "Object Oriented Programming with C++",
+          "facultyName": "Dr. Prateek Srivastava",
+          "roomName": "123 (CR)",
+          "isLab": false,
+          "isCombined": false,
+          "combinedLabel": "",
+          "category": "CORE"
+        },
+        {
+          "subjectCode": "XCS 301",
+          "subjectName": "Career Skills-I",
+          "facultyName": "Mr. Gaurav Dobriyal",
+          "roomName": "116 (CR)",
+          "isLab": false,
+          "isCombined": false,
+          "combinedLabel": "",
+          "category": "CORE"
+        }
       ]
     },
     {
@@ -37,20 +336,299 @@
       "studentStrength": 60,
       "classCoordinator": "Mr. Abhinav Bahuguna",
       "timetable": [
-        [{"subjectCode": "PCS 307", "subjectName": "OOPS with C++ Lab", "facultyName": "Mr. Abhinav Bahuguna", "roomName": "009 (LAB)", "isLab": true, "category": "LABS", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "PCS 307", "subjectName": "OOPS with C++ Lab", "facultyName": "Mr. Abhinav Bahuguna", "roomName": "009 (LAB)", "isLab": true, "category": "LABS", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "PCS 302", "subjectName": "Data Structures Lab", "facultyName": "Dr. Vikrant Sharma", "roomName": "009 (LAB)", "isLab": true, "category": "LABS", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "PCS 302", "subjectName": "Data Structures Lab", "facultyName": "Dr. Vikrant Sharma", "roomName": "009 (LAB)", "isLab": true, "category": "LABS", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "XCS 301", "subjectName": "Career Skills-I", "facultyName": "Mr. Gaurav Dobriyal", "roomName": "106 (LT)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "TMA 316", "subjectName": "Discrete Structures and Combinatorics", "facultyName": "Dr. Makrand Dhyani", "roomName": "124 (LT)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, null, {"subjectCode": "TCS 307", "subjectName": "Object Oriented Programming with C++", "facultyName": "Dr. Prateek Srivastava", "roomName": "106 (LT)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}],
-        [{"subjectCode": "XCS 301", "subjectName": "Career Skills-I", "facultyName": "Mr. Gaurav Dobriyal", "roomName": "124 (LT)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "TMA 316", "subjectName": "Discrete Structures and Combinatorics", "facultyName": "Dr. Makrand Dhyani", "roomName": "124 (LT)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "TCS 308", "subjectName": "Logic Design and Computer Organization", "facultyName": "Dr. V.P. Dubey", "roomName": "124 (LT)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "TCS 307", "subjectName": "Object Oriented Programming with C++", "facultyName": "Dr. Prateek Srivastava", "roomName": "124 (LT)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "TCS 302", "subjectName": "Data Structures with C", "facultyName": "Dr. Upendra Aswal", "roomName": "529(Audi)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, null, null, null],
-        [{"subjectCode": "TMA 316", "subjectName": "Discrete Structures and Combinatorics", "facultyName": "Dr. Makrand Dhyani", "roomName": "124 (LT)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "TCS 308", "subjectName": "Logic Design and Computer Organization", "facultyName": "Dr. V.P. Dubey", "roomName": "124 (LT)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "TCS 307", "subjectName": "Object Oriented Programming with C++", "facultyName": "Dr. Prateek Srivastava", "roomName": "124 (LT)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "TCS 302", "subjectName": "Data Structures with C", "facultyName": "Dr. Upendra Aswal", "roomName": "529(Audi)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, null, null, null, null],
-        [{"subjectCode": "TCS 302", "subjectName": "Data Structures with C", "facultyName": "Dr. Upendra Aswal", "roomName": "124 (LT)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "TCS 308", "subjectName": "Logic Design and Computer Organization", "facultyName": "Dr. V.P. Dubey", "roomName": "124 (LT)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, null, null, null, null, null, null],
-        [{"subjectCode": "TCS 302", "subjectName": "Data Structures with C", "facultyName": "Dr. Upendra Aswal", "roomName": "124 (LT)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, null, null, null, null, null, null, null]
+        [
+          {
+            "subjectCode": "TCS 302",
+            "subjectName": "Data Structures with C",
+            "facultyName": "Dr. Upendra Aswal",
+            "roomName": "116 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          {
+            "subjectCode": "TMA 316",
+            "subjectName": "Discrete Structures and Combinatorics",
+            "facultyName": "Dr. Makrand Dhyani",
+            "roomName": "116 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          {
+            "subjectCode": "PCS 302",
+            "subjectName": "Data Structures Lab",
+            "facultyName": "Dr. Vikrant Sharma",
+            "roomName": "209 (LAB)",
+            "isLab": true,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "LABS"
+          },
+          {
+            "subjectCode": "PCS 302",
+            "subjectName": "Data Structures Lab",
+            "facultyName": "Dr. Vikrant Sharma",
+            "roomName": "209 (LAB)",
+            "isLab": true,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "LABS"
+          },
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          {
+            "subjectCode": "PCS 307",
+            "subjectName": "OOPS with C++ Lab",
+            "facultyName": "Mr. Abhinav Bahuguna",
+            "roomName": "009 (LAB)",
+            "isLab": true,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "LABS"
+          },
+          {
+            "subjectCode": "PCS 307",
+            "subjectName": "OOPS with C++ Lab",
+            "facultyName": "Mr. Abhinav Bahuguna",
+            "roomName": "009 (LAB)",
+            "isLab": true,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "LABS"
+          },
+          {
+            "subjectCode": "TMA 316",
+            "subjectName": "Discrete Structures and Combinatorics",
+            "facultyName": "Dr. Makrand Dhyani",
+            "roomName": "123 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          {
+            "subjectCode": "TCS 308",
+            "subjectName": "Logic Design and Computer Organization",
+            "facultyName": "Dr. V.P. Dubey",
+            "roomName": "123 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          {
+            "subjectCode": "TCS 302",
+            "subjectName": "Data Structures with C",
+            "facultyName": "Dr. Upendra Aswal",
+            "roomName": "123 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          {
+            "subjectCode": "TCS 308",
+            "subjectName": "Logic Design and Computer Organization",
+            "facultyName": "Dr. V.P. Dubey",
+            "roomName": "114 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          {
+            "subjectCode": "TCS 307",
+            "subjectName": "Object Oriented Programming with C++",
+            "facultyName": "Dr. Prateek Srivastava",
+            "roomName": "123 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          null,
+          {
+            "subjectCode": "XCS 301",
+            "subjectName": "Career Skills-I",
+            "facultyName": "Mr. Gaurav Dobriyal",
+            "roomName": "116 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          null,
+          null,
+          null
+        ],
+        [
+          {
+            "subjectCode": "TCS 302",
+            "subjectName": "Data Structures with C",
+            "facultyName": "Dr. Upendra Aswal",
+            "roomName": "123 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          {
+            "subjectCode": "TCS 308",
+            "subjectName": "Logic Design and Computer Organization",
+            "facultyName": "Dr. V.P. Dubey",
+            "roomName": "114 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          {
+            "subjectCode": "TCS 307",
+            "subjectName": "Object Oriented Programming with C++",
+            "facultyName": "Dr. Prateek Srivastava",
+            "roomName": "123 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          null,
+          {
+            "subjectCode": "XCS 301",
+            "subjectName": "Career Skills-I",
+            "facultyName": "Mr. Gaurav Dobriyal",
+            "roomName": "116 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          null,
+          null,
+          null
+        ],
+        [
+          {
+            "subjectCode": "TCS 302",
+            "subjectName": "Data Structures with C",
+            "facultyName": "Dr. Upendra Aswal",
+            "roomName": "123 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          {
+            "subjectCode": "TMA 316",
+            "subjectName": "Discrete Structures and Combinatorics",
+            "facultyName": "Dr. Makrand Dhyani",
+            "roomName": "114 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          {
+            "subjectCode": "TCS 307",
+            "subjectName": "Object Oriented Programming with C++",
+            "facultyName": "Dr. Prateek Srivastava",
+            "roomName": "123 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
       ],
       "subjects": [
-        {"subjectCode": "TCS 302", "subjectName": "Data Structures with C", "facultyName": "Dr. Upendra Aswal", "roomName": "529(Audi)", "duration": 4, "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""},
-        {"subjectCode": "TCS 307", "subjectName": "Object Oriented Programming with C++", "facultyName": "Dr. Prateek Srivastava", "roomName": "106 (LT)", "duration": 3, "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""},
-        {"subjectCode": "TCS 308", "subjectName": "Logic Design and Computer Organization", "facultyName": "Dr. V.P. Dubey", "roomName": "124 (LT)", "duration": 3, "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""},
-        {"subjectCode": "TMA 316", "subjectName": "Discrete Structures and Combinatorics", "facultyName": "Dr. Makrand Dhyani", "roomName": "124 (LT)", "duration": 3, "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""},
-        {"subjectCode": "XCS 301", "subjectName": "Career Skills-I", "facultyName": "Mr. Gaurav Dobriyal", "roomName": "106 (LT)", "duration": 2, "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""},
-        {"subjectCode": "PCS 302", "subjectName": "Data Structures Lab", "facultyName": "Dr. Vikrant Sharma", "roomName": "009 (LAB)", "duration": 2, "isLab": true, "category": "LABS", "isCombined": false, "combinedLabel": ""},
-        {"subjectCode": "PCS 307", "subjectName": "OOPS with C++ Lab", "facultyName": "Mr. Abhinav Bahuguna", "roomName": "009 (LAB)", "duration": 2, "isLab": true, "category": "LABS", "isCombined": false, "combinedLabel": ""}
+        {
+          "subjectCode": "TCS 302",
+          "subjectName": "Data Structures with C",
+          "facultyName": "Dr. Upendra Aswal",
+          "roomName": "116 (CR)",
+          "isLab": false,
+          "isCombined": false,
+          "combinedLabel": "",
+          "category": "CORE"
+        },
+        {
+          "subjectCode": "TMA 316",
+          "subjectName": "Discrete Structures and Combinatorics",
+          "facultyName": "Dr. Makrand Dhyani",
+          "roomName": "116 (CR)",
+          "isLab": false,
+          "isCombined": false,
+          "combinedLabel": "",
+          "category": "CORE"
+        },
+        {
+          "subjectCode": "PCS 302",
+          "subjectName": "Data Structures Lab",
+          "facultyName": "Dr. Vikrant Sharma",
+          "roomName": "209 (LAB)",
+          "isLab": true,
+          "isCombined": false,
+          "combinedLabel": "",
+          "category": "LABS"
+        },
+        {
+          "subjectCode": "PCS 307",
+          "subjectName": "OOPS with C++ Lab",
+          "facultyName": "Mr. Abhinav Bahuguna",
+          "roomName": "009 (LAB)",
+          "isLab": true,
+          "isCombined": false,
+          "combinedLabel": "",
+          "category": "LABS"
+        },
+        {
+          "subjectCode": "TCS 308",
+          "subjectName": "Logic Design and Computer Organization",
+          "facultyName": "Dr. V.P. Dubey",
+          "roomName": "123 (CR)",
+          "isLab": false,
+          "isCombined": false,
+          "combinedLabel": "",
+          "category": "CORE"
+        },
+        {
+          "subjectCode": "TCS 307",
+          "subjectName": "Object Oriented Programming with C++",
+          "facultyName": "Dr. Prateek Srivastava",
+          "roomName": "123 (CR)",
+          "isLab": false,
+          "isCombined": false,
+          "combinedLabel": "",
+          "category": "CORE"
+        },
+        {
+          "subjectCode": "XCS 301",
+          "subjectName": "Career Skills-I",
+          "facultyName": "Mr. Gaurav Dobriyal",
+          "roomName": "116 (CR)",
+          "isLab": false,
+          "isCombined": false,
+          "combinedLabel": "",
+          "category": "CORE"
+        }
       ]
     },
     {
@@ -60,20 +638,299 @@
       "studentStrength": 55,
       "classCoordinator": "Ms. Sonali Gupta",
       "timetable": [
-        [{"subjectCode": "PCS 302", "subjectName": "Data Structures Lab", "facultyName": "Dr. Ajay N. Shukla", "roomName": "121 (LAB)", "isLab": true, "category": "LABS", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "PCS 302", "subjectName": "Data Structures Lab", "facultyName": "Dr. Ajay N. Shukla", "roomName": "121 (LAB)", "isLab": true, "category": "LABS", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "PCS 307", "subjectName": "OOPS with C++ Lab", "facultyName": "Ms. Sonali Gupta", "roomName": "121 (LAB)", "isLab": true, "category": "LABS", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "PCS 307", "subjectName": "OOPS with C++ Lab", "facultyName": "Ms. Sonali Gupta", "roomName": "121 (LAB)", "isLab": true, "category": "LABS", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "TMA 316", "subjectName": "Discrete Structures and Combinatorics", "facultyName": "Dr. Makrand Dhyani", "roomName": "529(Audi)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "TCS 308", "subjectName": "Logic Design and Computer Organization", "facultyName": "Dr. V.P. Dubey", "roomName": "529(Audi)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, null, {"subjectCode": "TCS 307", "subjectName": "Object Oriented Programming with C++", "facultyName": "Ms. Sonali Gupta", "roomName": "529(Audi)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}],
-        [{"subjectCode": "TMA 316", "subjectName": "Discrete Structures and Combinatorics", "facultyName": "Dr. Makrand Dhyani", "roomName": "529(Audi)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "TCS 308", "subjectName": "Logic Design and Computer Organization", "facultyName": "Dr. V.P. Dubey", "roomName": "529(Audi)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "TCS 307", "subjectName": "Object Oriented Programming with C++", "facultyName": "Ms. Sonali Gupta", "roomName": "529(Audi)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "TCS 302", "subjectName": "Data Structures with C", "facultyName": "Dr. Siddhant Thapliyal", "roomName": "529(Audi)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "XCS 301", "subjectName": "Career Skills-I", "facultyName": "Mr. Gaurav Dobriyal", "roomName": "106 (LT)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, null, null, null],
-        [{"subjectCode": "TCS 308", "subjectName": "Logic Design and Computer Organization", "facultyName": "Dr. V.P. Dubey", "roomName": "529(Audi)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "TCS 307", "subjectName": "Object Oriented Programming with C++", "facultyName": "Ms. Sonali Gupta", "roomName": "529(Audi)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "TCS 302", "subjectName": "Data Structures with C", "facultyName": "Dr. Siddhant Thapliyal", "roomName": "529(Audi)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "TMA 316", "subjectName": "Discrete Structures and Combinatorics", "facultyName": "Dr. Makrand Dhyani", "roomName": "106 (LT)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, {"subjectCode": "XCS 301", "subjectName": "Career Skills-I", "facultyName": "Mr. Gaurav Dobriyal", "roomName": "124 (LT)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, null, null, null],
-        [{"subjectCode": "TCS 302", "subjectName": "Data Structures with C", "facultyName": "Dr. Siddhant Thapliyal", "roomName": "529(Audi)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, null, null, null, null, null, null, null],
-        [{"subjectCode": "TCS 302", "subjectName": "Data Structures with C", "facultyName": "Dr. Siddhant Thapliyal", "roomName": "529(Audi)", "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""}, null, null, null, null, null, null, null]
+        [
+          {
+            "subjectCode": "PCS 302",
+            "subjectName": "Data Structures Lab",
+            "facultyName": "Dr. Ajay N. Shukla",
+            "roomName": "009 (LAB)",
+            "isLab": true,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "LABS"
+          },
+          {
+            "subjectCode": "PCS 302",
+            "subjectName": "Data Structures Lab",
+            "facultyName": "Dr. Ajay N. Shukla",
+            "roomName": "009 (LAB)",
+            "isLab": true,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "LABS"
+          },
+          {
+            "subjectCode": "TMA 316",
+            "subjectName": "Discrete Structures and Combinatorics",
+            "facultyName": "Dr. Makrand Dhyani",
+            "roomName": "123 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          {
+            "subjectCode": "TCS 302",
+            "subjectName": "Data Structures with C",
+            "facultyName": "Dr. Siddhant Thapliyal",
+            "roomName": "116 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          {
+            "subjectCode": "PCS 307",
+            "subjectName": "OOPS with C++ Lab",
+            "facultyName": "Ms. Sonali Gupta",
+            "roomName": "121 (LAB)",
+            "isLab": true,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "LABS"
+          },
+          {
+            "subjectCode": "PCS 307",
+            "subjectName": "OOPS with C++ Lab",
+            "facultyName": "Ms. Sonali Gupta",
+            "roomName": "121 (LAB)",
+            "isLab": true,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "LABS"
+          },
+          null,
+          null,
+          {
+            "subjectCode": "TCS 308",
+            "subjectName": "Logic Design and Computer Organization",
+            "facultyName": "Dr. V.P. Dubey",
+            "roomName": "116 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          {
+            "subjectCode": "TMA 316",
+            "subjectName": "Discrete Structures and Combinatorics",
+            "facultyName": "Dr. Makrand Dhyani",
+            "roomName": "116 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          null,
+          null
+        ],
+        [
+          {
+            "subjectCode": "TCS 307",
+            "subjectName": "Object Oriented Programming with C++",
+            "facultyName": "Ms. Sonali Gupta",
+            "roomName": "114 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          {
+            "subjectCode": "TCS 302",
+            "subjectName": "Data Structures with C",
+            "facultyName": "Dr. Siddhant Thapliyal",
+            "roomName": "116 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          {
+            "subjectCode": "XCS 301",
+            "subjectName": "Career Skills-I",
+            "facultyName": "Mr. Gaurav Dobriyal",
+            "roomName": "114 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          {
+            "subjectCode": "TCS 308",
+            "subjectName": "Logic Design and Computer Organization",
+            "facultyName": "Dr. V.P. Dubey",
+            "roomName": "123 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          {
+            "subjectCode": "TCS 307",
+            "subjectName": "Object Oriented Programming with C++",
+            "facultyName": "Ms. Sonali Gupta",
+            "roomName": "114 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          {
+            "subjectCode": "TCS 302",
+            "subjectName": "Data Structures with C",
+            "facultyName": "Dr. Siddhant Thapliyal",
+            "roomName": "116 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          {
+            "subjectCode": "XCS 301",
+            "subjectName": "Career Skills-I",
+            "facultyName": "Mr. Gaurav Dobriyal",
+            "roomName": "114 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          {
+            "subjectCode": "TCS 308",
+            "subjectName": "Logic Design and Computer Organization",
+            "facultyName": "Dr. V.P. Dubey",
+            "roomName": "123 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          {
+            "subjectCode": "TCS 307",
+            "subjectName": "Object Oriented Programming with C++",
+            "facultyName": "Ms. Sonali Gupta",
+            "roomName": "114 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          {
+            "subjectCode": "TCS 302",
+            "subjectName": "Data Structures with C",
+            "facultyName": "Dr. Siddhant Thapliyal",
+            "roomName": "116 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          null,
+          {
+            "subjectCode": "TMA 316",
+            "subjectName": "Discrete Structures and Combinatorics",
+            "facultyName": "Dr. Makrand Dhyani",
+            "roomName": "116 (CR)",
+            "isLab": false,
+            "isCombined": false,
+            "combinedLabel": "",
+            "category": "CORE"
+          },
+          null,
+          null,
+          null,
+          null
+        ]
       ],
       "subjects": [
-        {"subjectCode": "TCS 302", "subjectName": "Data Structures with C", "facultyName": "Dr. Siddhant Thapliyal", "roomName": "529(Audi)", "duration": 4, "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""},
-        {"subjectCode": "TCS 307", "subjectName": "Object Oriented Programming with C++", "facultyName": "Ms. Sonali Gupta", "roomName": "529(Audi)", "duration": 3, "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""},
-        {"subjectCode": "TCS 308", "subjectName": "Logic Design and Computer Organization", "facultyName": "Dr. V.P. Dubey", "roomName": "529(Audi)", "duration": 3, "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""},
-        {"subjectCode": "TMA 316", "subjectName": "Discrete Structures and Combinatorics", "facultyName": "Dr. Makrand Dhyani", "roomName": "529(Audi)", "duration": 3, "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""},
-        {"subjectCode": "XCS 301", "subjectName": "Career Skills-I", "facultyName": "Mr. Gaurav Dobriyal", "roomName": "106 (LT)", "duration": 2, "isLab": false, "category": "CORE", "isCombined": false, "combinedLabel": ""},
-        {"subjectCode": "PCS 302", "subjectName": "Data Structures Lab", "facultyName": "Dr. Ajay N. Shukla", "roomName": "121 (LAB)", "duration": 2, "isLab": true, "category": "LABS", "isCombined": false, "combinedLabel": ""},
-        {"subjectCode": "PCS 307", "subjectName": "OOPS with C++ Lab", "facultyName": "Ms. Sonali Gupta", "roomName": "121 (LAB)", "duration": 2, "isLab": true, "category": "LABS", "isCombined": false, "combinedLabel": ""}
+        {
+          "subjectCode": "PCS 302",
+          "subjectName": "Data Structures Lab",
+          "facultyName": "Dr. Ajay N. Shukla",
+          "roomName": "009 (LAB)",
+          "isLab": true,
+          "isCombined": false,
+          "combinedLabel": "",
+          "category": "LABS"
+        },
+        {
+          "subjectCode": "TMA 316",
+          "subjectName": "Discrete Structures and Combinatorics",
+          "facultyName": "Dr. Makrand Dhyani",
+          "roomName": "123 (CR)",
+          "isLab": false,
+          "isCombined": false,
+          "combinedLabel": "",
+          "category": "CORE"
+        },
+        {
+          "subjectCode": "TCS 302",
+          "subjectName": "Data Structures with C",
+          "facultyName": "Dr. Siddhant Thapliyal",
+          "roomName": "116 (CR)",
+          "isLab": false,
+          "isCombined": false,
+          "combinedLabel": "",
+          "category": "CORE"
+        },
+        {
+          "subjectCode": "PCS 307",
+          "subjectName": "OOPS with C++ Lab",
+          "facultyName": "Ms. Sonali Gupta",
+          "roomName": "121 (LAB)",
+          "isLab": true,
+          "isCombined": false,
+          "combinedLabel": "",
+          "category": "LABS"
+        },
+        {
+          "subjectCode": "TCS 308",
+          "subjectName": "Logic Design and Computer Organization",
+          "facultyName": "Dr. V.P. Dubey",
+          "roomName": "116 (CR)",
+          "isLab": false,
+          "isCombined": false,
+          "combinedLabel": "",
+          "category": "CORE"
+        },
+        {
+          "subjectCode": "TCS 307",
+          "subjectName": "Object Oriented Programming with C++",
+          "facultyName": "Ms. Sonali Gupta",
+          "roomName": "114 (CR)",
+          "isLab": false,
+          "isCombined": false,
+          "combinedLabel": "",
+          "category": "CORE"
+        },
+        {
+          "subjectCode": "XCS 301",
+          "subjectName": "Career Skills-I",
+          "facultyName": "Mr. Gaurav Dobriyal",
+          "roomName": "114 (CR)",
+          "isLab": false,
+          "isCombined": false,
+          "combinedLabel": "",
+          "category": "CORE"
+        }
       ]
     }
   ]

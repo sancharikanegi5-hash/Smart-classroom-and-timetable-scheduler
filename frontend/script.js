@@ -132,7 +132,7 @@ function addSectionRow(sectionData) {
         <td><input type="text" class="sec-name" value="${escapeHtml(rowData.name)}" placeholder="e.g. A, B" required oninput="refreshAssignmentDropdowns()"></td>
         <td><input type="text" class="sec-course" value="${escapeHtml(rowData.course)}" placeholder="e.g. B.Tech CSE"></td>
         <td><input type="text" class="sec-sem" value="${escapeHtml(rowData.semester)}" placeholder="e.g. III"></td>
-        <td><input type="number" class="sec-strength" value="${rowData.strength}" min="1" max="500" placeholder="60" oninput="refreshAssignmentDropdowns()"></td>
+        <td><input type="number" class="sec-strength" value="${escapeHtml(rowData.strength)}" min="1" max="500" placeholder="60" oninput="refreshAssignmentDropdowns()"></td>
         <td><input type="text" class="sec-coord" value="${escapeHtml(rowData.coordinator)}" placeholder="e.g. Dr. Coordinator"></td>
         <td style="text-align:center;"><button type="button" class="btn btn-remove" onclick="removeRow(this)">Remove</button></td>
     `);
@@ -166,7 +166,7 @@ function addRoomRow(roomData) {
                 <option value="Laboratory" ${rowData.type === 'Laboratory' ? 'selected' : ''}>Laboratory</option>
             </select>
         </td>
-        <td><input type="number" class="room-cap" value="${rowData.capacity || 60}" min="10" max="300"></td>
+        <td><input type="number" class="room-cap" value="${escapeHtml(rowData.capacity || 60)}" min="10" max="300"></td>
         <td style="text-align:center;"><button type="button" class="btn btn-remove" onclick="removeRow(this)">Remove</button></td>
     `);
 
@@ -180,7 +180,7 @@ function addSubjectRow(subjectData) {
     appendTableRow('subjects-body', 'subject-row', `
         <td><input type="text" class="sub-code" value="${escapeHtml(rowData.code)}" placeholder="e.g. CS301" required oninput="refreshAssignmentDropdowns()"></td>
         <td><input type="text" class="sub-name" value="${escapeHtml(rowData.name)}" placeholder="e.g. Algorithms" required oninput="refreshAssignmentDropdowns()"></td>
-        <td><input type="number" class="sub-hours" value="${rowData.hours || 3}" min="1" max="10"></td>
+        <td><input type="number" class="sub-hours" value="${escapeHtml(rowData.hours || 3)}" min="1" max="10"></td>
         <td>
             <select class="sub-islab" onchange="onSubjectTypeChange(this)">
                 <option value="false" ${!rowData.isLab ? 'selected' : ''}>Theory</option>
@@ -250,13 +250,13 @@ function addAssignmentRow(assignmentData) {
                 ${getFacultyOptionsHtml(rowData.faculty)}
             </select>
         </td>
-        <td><input type="number" class="assign-hours" value="${rowData.hours || 3}" min="1" max="10" style="width:65px;"></td>
+        <td><input type="number" class="assign-hours" value="${escapeHtml(rowData.hours || 3)}" min="1" max="10" style="width:65px;"></td>
         <td>
             <select class="assign-islab">
                 <option value="false" ${!rowData.isLab ? 'selected' : ''}>Lecture</option>
                 <option value="true" ${rowData.isLab ? 'selected' : ''}>Lab (2 Slots)</option>
             </select>
-            <input type="hidden" class="assign-cat" value="${rowData.category || 'CORE'}">
+            <input type="hidden" class="assign-cat" value="${escapeHtml(rowData.category || 'CORE')}">
         </td>
         <td style="text-align:center;"><button type="button" class="btn btn-remove" onclick="removeRow(this)">Remove</button></td>
     `);
@@ -309,9 +309,9 @@ function getSubjectOptionsHtml(selectedCode) {
 
         html += `<option value="${escapeHtml(subject.code)}"
                     data-name="${escapeHtml(subject.name)}"
-                    data-hours="${subject.hours}"
-                    data-islab="${subject.isLab}"
-                    data-cat="${subject.category}"
+                    data-hours="${escapeHtml(subject.hours)}"
+                    data-islab="${escapeHtml(subject.isLab)}"
+                    data-cat="${escapeHtml(subject.category)}"
                     ${isSelected}>${escapeHtml(subject.code)} - ${escapeHtml(subject.name)}</option>`;
     });
 
@@ -589,10 +589,12 @@ function saveConfigToFile() {
     const fileName = rawName.replace(/[^a-zA-Z0-9]/g, '_').toLowerCase();
 
     const fileBlob = new Blob([JSON.stringify(config, null, 2)], { type: 'application/json' });
+    const blobUrl = URL.createObjectURL(fileBlob);
     const downloadLink = document.createElement('a');
-    downloadLink.href = URL.createObjectURL(fileBlob);
+    downloadLink.href = blobUrl;
     downloadLink.download = `${fileName}.json`;
     downloadLink.click();
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
 }
 
 function loadConfigFromFile(fileInput) {
@@ -611,6 +613,9 @@ function loadConfigFromFile(fileInput) {
     reader.onload = event => {
         try {
             const config = JSON.parse(event.target.result);
+            if (!config || typeof config !== 'object' || Array.isArray(config)) {
+                throw new Error('Configuration file must contain a JSON object.');
+            }
             applyConfigToForm(config);
             switchPortalTab('tab-assignments');
         } catch (error) {
@@ -640,8 +645,8 @@ function applyConfigToForm(config) {
         const endInputs = getAllElements('.ts-end');
 
         config.timeSlotLabels.forEach((label, index) => {
-            if (index < startInputs.length) {
-                const parts = label.split(' - ');
+            if (index < startInputs.length && typeof label === 'string') {
+                const parts = label.split(/\s*-\s*/);
                 if (parts.length === 2) {
                     startInputs[index].value = parts[0].trim();
                     endInputs[index].value = parts[1].trim();
@@ -783,7 +788,9 @@ function buildHeaderColumns(timeSlots, breakAfter) {
             html += '<th style="background:#cbd5e1;font-size:8pt;">LUNCH<br>BREAK</th>';
         }
 
-        const formattedTime = timeSlot.replace(' -\n', '<br>-<br>').replace(' - ', '<br>-<br>');
+        const formattedTime = escapeHtml(timeSlot)
+            .replace(/\s*-\s*\n\s*/g, '<br>-<br>')
+            .replace(/\s*-\s*/g, '<br>-<br>');
         html += `<th>${formattedTime}</th>`;
     });
 
@@ -835,7 +842,7 @@ function buildBodyRows(days, timeSlots, grid, breakAfter) {
             cellsHtml += `<td${colspanAttribute}>${combinedBadge}<div class="cell-subject-code">${escapeHtml(cell.subjectCode)}</div>${roomTag}</td>`;
         }
 
-        allRowsHtml += `<tr><td class="row-day">${dayName}</td>${cellsHtml}</tr>`;
+        allRowsHtml += `<tr><td class="row-day">${escapeHtml(dayName)}</td>${cellsHtml}</tr>`;
     });
 
     return allRowsHtml;
@@ -873,7 +880,7 @@ function buildSectionHtml(section, globalData) {
     if (section.courseName) metaItems.push(`<div><strong>Course:</strong> ${escapeHtml(section.courseName)}</div>`);
     if (section.semester) metaItems.push(`<div><strong>Semester:</strong> ${escapeHtml(section.semester)}</div>`);
     if (section.sectionName) metaItems.push(`<div><strong>Section:</strong> ${escapeHtml(section.sectionName)}</div>`);
-    if (section.studentStrength) metaItems.push(`<div><strong>Strength:</strong> ${section.studentStrength}</div>`);
+    if (section.studentStrength) metaItems.push(`<div><strong>Strength:</strong> ${escapeHtml(section.studentStrength)}</div>`);
     if (globalData.wefDate) metaItems.push(`<div><strong>w. e. f.:</strong> ${escapeHtml(globalData.wefDate)}</div>`);
     const metaHtml = metaItems.join('');
 

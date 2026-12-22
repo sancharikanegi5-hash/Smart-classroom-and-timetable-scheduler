@@ -23,18 +23,21 @@
       "name": "A",
       "course": "B.Tech C.S.E",
       "semester": "III",
+      "studentStrength": 60,
       "coordinator": "Dr. Vikrant Sharma"
     },
     {
       "name": "B",
       "course": "B.Tech C.S.E",
       "semester": "III",
+      "studentStrength": 60,
       "coordinator": "Mr. Abhinav Bahuguna"
     },
     {
       "name": "C",
       "course": "B.Tech C.S.E",
       "semester": "III",
+      "studentStrength": 55,
       "coordinator": "Ms. Sonali Gupta"
     }
   ],
@@ -58,9 +61,9 @@
     { "id": "206 (LT)", "type": "Classroom", "capacity": 80 },
     { "id": "123 (CR)", "type": "Classroom", "capacity": 60 },
     { "id": "114 (CR)", "type": "Classroom", "capacity": 60 },
-    { "id": "209 (LAB)", "type": "Laboratory", "capacity": 40 },
-    { "id": "009 (LAB)", "type": "Laboratory", "capacity": 40 },
-    { "id": "121 (LAB)", "type": "Laboratory", "capacity": 40 }
+    { "id": "209 (LAB)", "type": "Laboratory", "capacity": 60 },
+    { "id": "009 (LAB)", "type": "Laboratory", "capacity": 60 },
+    { "id": "121 (LAB)", "type": "Laboratory", "capacity": 60 }
   ],
   "subjects": [
     { "code": "TCS 302", "name": "Data Structures with C", "hours": 4, "isLab": false, "category": "CORE" },
@@ -284,4 +287,3 @@
     }
   ]
 }
-

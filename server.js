@@ -1,172 +1,234 @@
 /*
- * Smart Classroom & Multi-Section Timetable Scheduler - Server
+ * Smart Classroom & Multi-Section Timetable Scheduler - Local Server
  *
- * Minimal Node.js HTTP server:
- *   1. Serves frontend HTML/CSS/JS and static assets.
- *   2. Receives multi-section scheduling configuration from browser.
- *   3. Uses unique temporary files per request for thread-safe concurrent scheduling.
- *   4. Invokes the C++ binary with [inputFile, outputFile] arguments.
- *   5. Returns the multi-section conflict-free timetables to the browser.
- *   6. Production-ready for Render deployment (0.0.0.0, process.env.PORT).
+ * Hardened Node.js HTTP server:
+ *   1. Serves frontend HTML/CSS/JS safely (path traversal protected).
+ *   2. Enforces security headers and request payload size limits.
+ *   3. Uses the C++ binary when available locally, or falls back to
+ *      the pure-JS backtracking engine (lib/scheduler.js) used on Vercel.
  */
+
+'use strict';
 
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const { execFile } = require('child_process');
+const { generateTimetable } = require('./lib/scheduler');
 
 const PORT = process.env.PORT || 3000;
-const HOST = '0.0.0.0';
+const HOST = process.env.HOST || '0.0.0.0';
+const MAX_BODY_BYTES = 1024 * 1024; // 1 MB limit
 
+const FRONTEND_DIR = path.resolve(__dirname, 'frontend');
+const DATA_DIR = path.resolve(__dirname, 'data');
 const SCHEDULER_PATH = process.platform === 'win32' && fs.existsSync(path.join(__dirname, 'scheduler.exe'))
     ? path.join(__dirname, 'scheduler.exe')
     : path.join(__dirname, 'scheduler');
-const DATA_DIR = path.join(__dirname, 'data');
 
 if (!fs.existsSync(DATA_DIR)) {
     fs.mkdirSync(DATA_DIR, { recursive: true });
 }
 
 const MIME_TYPES = {
-    '.html': 'text/html',
-    '.css': 'text/css',
-    '.js': 'application/javascript',
-    '.json': 'application/json',
-    '.zip': 'application/zip',
+    '.html': 'text/html; charset=utf-8',
+    '.css': 'text/css; charset=utf-8',
+    '.js': 'application/javascript; charset=utf-8',
+    '.json': 'application/json; charset=utf-8',
     '.png': 'image/png',
     '.jpg': 'image/jpeg',
-    '.svg': 'image/svg+xml'
+    '.jpeg': 'image/jpeg',
+    '.svg': 'image/svg+xml',
+    '.ico': 'image/x-icon'
 };
 
-const server = http.createServer(function(req, res) {
+function setSecurityHeaders(res) {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+}
 
-    // GET /api/sample - Return reference sample configuration
-    if (req.method === 'GET' && (req.url === '/api/sample' || req.url === '/data/sample.json' || req.url === '/data/graphic_era_sample.json')) {
-        const sampleFile = path.join(DATA_DIR, 'sample.json');
-        fs.readFile(sampleFile, function(err, content) {
-            if (err) {
-                res.writeHead(404, { 'Content-Type': 'application/json' });
-                res.end(JSON.stringify({ error: 'Sample file not found' }));
-            } else {
-                res.writeHead(200, { 'Content-Type': 'application/json' });
-                res.end(content);
+function sendJson(res, statusCode, payload) {
+    setSecurityHeaders(res);
+    res.writeHead(statusCode, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(typeof payload === 'string' ? payload : JSON.stringify(payload));
+}
+
+function readRequestBody(req) {
+    return new Promise((resolve, reject) => {
+        let size = 0;
+        const chunks = [];
+        req.on('data', chunk => {
+            size += chunk.length;
+            if (size > MAX_BODY_BYTES) {
+                req.destroy();
+                return reject(Object.assign(new Error('Request payload exceeds 1 MB limit.'), { statusCode: 413 }));
             }
+            chunks.push(chunk);
         });
-        return;
-    }
+        req.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
+        req.on('error', reject);
+    });
+}
 
-    // POST /generate - Run the C++ multi-section scheduler
-    if (req.method === 'POST' && req.url === '/generate') {
-        let body = '';
+function runNativeScheduler(inputData) {
+    return new Promise((resolve, reject) => {
+        const reqId = `${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
+        const reqInputFile = path.join(DATA_DIR, `input_${reqId}.json`);
+        const reqOutputFile = path.join(DATA_DIR, `output_${reqId}.json`);
 
-        req.on('data', function(chunk) {
-            body += chunk.toString();
-        });
+        const cleanup = () => {
+            try { if (fs.existsSync(reqInputFile)) fs.unlinkSync(reqInputFile); } catch (e) {}
+            try { if (fs.existsSync(reqOutputFile)) fs.unlinkSync(reqOutputFile); } catch (e) {}
+        };
 
-        req.on('end', function() {
-            // Generate unique request ID to prevent file collisions during concurrent requests
-            const reqId = Date.now() + '_' + Math.random().toString(36).substr(2, 7);
-            const reqInputFile = path.join(DATA_DIR, 'input_' + reqId + '.json');
-            const reqOutputFile = path.join(DATA_DIR, 'output_' + reqId + '.json');
+        try {
+            const serialized = JSON.stringify(inputData, null, 2);
+            fs.writeFileSync(reqInputFile, serialized);
+            try { fs.writeFileSync(path.join(DATA_DIR, 'input.json'), serialized); } catch (e) {}
+        } catch (err) {
+            cleanup();
+            return reject(err);
+        }
+
+        execFile(SCHEDULER_PATH, [reqInputFile, reqOutputFile], {
+            cwd: __dirname,
+            timeout: 15000,
+            maxBuffer: 2 * 1024 * 1024
+        }, (error, stdout, stderr) => {
+            if (stdout) console.log('Scheduler output:\n', stdout);
+            if (stderr) console.error('Scheduler error output:\n', stderr);
+
+            if (error) {
+                cleanup();
+                return reject(new Error(stderr.trim() || stdout.trim() || error.message));
+            }
 
             try {
-                const inputData = JSON.parse(body);
-
-                // Write unique request file for C++ engine
-                fs.writeFileSync(reqInputFile, JSON.stringify(inputData, null, 2));
-
-                // Also keep data/input.json updated for local testing/cli use
-                try {
-                    fs.writeFileSync(path.join(DATA_DIR, 'input.json'), JSON.stringify(inputData, null, 2));
-                } catch (e) {}
-
-                // Execute compiled C++ scheduler
-                execFile(SCHEDULER_PATH, [reqInputFile, reqOutputFile], {
-                    cwd: __dirname,
-                    timeout: 15000   // 15 seconds timeout
-                }, function(error, stdout, stderr) {
-                    console.log('Scheduler output:\n', stdout);
-                    if (stderr) console.error('Scheduler error output:\n', stderr);
-
-                    if (error) {
-                        const details = stderr.trim() || stdout.trim() || error.message;
-                        res.writeHead(500, { 'Content-Type': 'application/json' });
-                        res.end(JSON.stringify({
-                            success: false,
-                            error: 'Scheduler process failed: ' + details
-                        }));
-                        try { if (fs.existsSync(reqInputFile)) fs.unlinkSync(reqInputFile); } catch (e) {}
-                        try { if (fs.existsSync(reqOutputFile)) fs.unlinkSync(reqOutputFile); } catch (e) {}
-                        return;
-                    }
-
-                    try {
-                        let outputJsonStr = '';
-                        if (fs.existsSync(reqOutputFile)) {
-                            outputJsonStr = fs.readFileSync(reqOutputFile, 'utf8');
-                            // Also mirror to data/output.json for local cli review
-                            try {
-                                fs.writeFileSync(path.join(DATA_DIR, 'output.json'), outputJsonStr);
-                            } catch (e) {}
-                        } else {
-                            throw new Error('Scheduler failed to produce output file');
-                        }
-
-                        const result = JSON.parse(outputJsonStr);
-                        res.writeHead(200, { 'Content-Type': 'application/json' });
-                        res.end(JSON.stringify(result));
-                    } catch (readErr) {
-                        res.writeHead(500, { 'Content-Type': 'application/json' });
-                        res.end(JSON.stringify({
-                            success: false,
-                            error: 'Could not read scheduler results: ' + readErr.message
-                        }));
-                    } finally {
-                        // Clean up temporary files
-                        try { if (fs.existsSync(reqInputFile)) fs.unlinkSync(reqInputFile); } catch (e) {}
-                        try { if (fs.existsSync(reqOutputFile)) fs.unlinkSync(reqOutputFile); } catch (e) {}
-                    }
-                });
-
-            } catch (parseErr) {
-                // Clean up on parse error
-                try { if (fs.existsSync(reqInputFile)) fs.unlinkSync(reqInputFile); } catch (e) {}
-                try { if (fs.existsSync(reqOutputFile)) fs.unlinkSync(reqOutputFile); } catch (e) {}
-
-                res.writeHead(400, { 'Content-Type': 'application/json' });
-                res.end(JSON.stringify({
-                    success: false,
-                    error: 'Invalid JSON request payload: ' + parseErr.message
-                }));
+                if (!fs.existsSync(reqOutputFile)) {
+                    throw new Error('Scheduler failed to produce output file');
+                }
+                const outputJsonStr = fs.readFileSync(reqOutputFile, 'utf8');
+                try { fs.writeFileSync(path.join(DATA_DIR, 'output.json'), outputJsonStr); } catch (e) {}
+                resolve(JSON.parse(outputJsonStr));
+            } catch (readErr) {
+                reject(readErr);
+            } finally {
+                cleanup();
             }
         });
+    });
+}
 
+const server = http.createServer(async function(req, res) {
+    setSecurityHeaders(res);
+
+    let urlPath = '/';
+    try {
+        urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
+    } catch (e) {
+        res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+        return res.end('Bad Request');
+    }
+
+    if (urlPath.includes('\0')) {
+        res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+        return res.end('Bad Request');
+    }
+
+    // GET /api/sample - Return reference sample configuration
+    if (req.method === 'GET' && (urlPath === '/api/sample' || urlPath === '/data/sample.json' || urlPath === '/data/graphic_era_sample.json')) {
+        const sampleFile = fs.existsSync(path.join(DATA_DIR, 'sample.json'))
+            ? path.join(DATA_DIR, 'sample.json')
+            : path.join(FRONTEND_DIR, 'sample.json');
+        fs.readFile(sampleFile, 'utf8', (err, content) => {
+            if (err) {
+                return sendJson(res, 404, { error: 'Sample file not found' });
+            }
+            sendJson(res, 200, content);
+        });
         return;
     }
 
-    // GET requests - serve static files
-    let filePath = req.url.split('?')[0];
-    if (filePath === '/' || filePath === '') {
-        filePath = '/index.html';
+    // POST /generate or /api/generate - Run scheduler
+    if (req.method === 'POST' && (urlPath === '/generate' || urlPath === '/api/generate')) {
+        try {
+            const rawBody = await readRequestBody(req);
+            let inputData;
+            try {
+                inputData = JSON.parse(rawBody);
+            } catch (parseErr) {
+                return sendJson(res, 400, {
+                    success: false,
+                    error: 'Invalid JSON request payload.'
+                });
+            }
+
+            if (!inputData || typeof inputData !== 'object' || Array.isArray(inputData)) {
+                return sendJson(res, 400, {
+                    success: false,
+                    error: 'Request payload must be a JSON object.'
+                });
+            }
+
+            const result = generateTimetable(inputData);
+            if (result.success) {
+                try {
+                    fs.writeFileSync(path.join(DATA_DIR, 'output.json'), JSON.stringify(result, null, 2));
+                } catch (e) {}
+                return sendJson(res, 200, result);
+            }
+
+            // If JS engine couldn't solve and native binary exists, try native binary
+            if (fs.existsSync(SCHEDULER_PATH)) {
+                try {
+                    const nativeResult = await runNativeScheduler(inputData);
+                    return sendJson(res, nativeResult.success ? 200 : 400, nativeResult);
+                } catch (nativeErr) {
+                    // Fall through to report original error
+                }
+            }
+
+            return sendJson(res, 400, result);
+        } catch (err) {
+            return sendJson(res, err.statusCode || 500, {
+                success: false,
+                error: err.statusCode === 413
+                    ? 'Request payload exceeds 1 MB limit.'
+                    : 'Failed to generate timetable.'
+            });
+        }
     }
 
-    let fullPath = path.join(__dirname, 'frontend', filePath);
-    let ext = path.extname(fullPath).toLowerCase();
-    let contentType = MIME_TYPES[ext] || 'text/plain';
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+        res.writeHead(405, { 'Content-Type': 'text/plain; charset=utf-8' });
+        return res.end('Method Not Allowed');
+    }
 
-    fs.readFile(fullPath, function(err, content) {
+    // Serve static files from frontend/ with strict path traversal protection
+    const requested = (urlPath === '/' || urlPath === '') ? '/index.html' : urlPath;
+    const resolvedPath = path.resolve(FRONTEND_DIR, '.' + requested);
+
+    if (resolvedPath !== FRONTEND_DIR && !resolvedPath.startsWith(FRONTEND_DIR + path.sep)) {
+        res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+        return res.end('Forbidden');
+    }
+
+    const ext = path.extname(resolvedPath).toLowerCase();
+    const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+
+    fs.readFile(resolvedPath, (err, content) => {
         if (err) {
-            if (err.code === 'ENOENT') {
-                res.writeHead(404, { 'Content-Type': 'text/plain' });
-                res.end('Not Found: ' + filePath);
-            } else {
-                res.writeHead(500, { 'Content-Type': 'text/plain' });
-                res.end('Server Error');
+            if (err.code === 'ENOENT' || err.code === 'EISDIR') {
+                res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+                return res.end('Not Found');
             }
-        } else {
-            res.writeHead(200, { 'Content-Type': contentType });
-            res.end(content);
+            res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+            return res.end('Server Error');
         }
+        res.writeHead(200, { 'Content-Type': contentType });
+        res.end(req.method === 'HEAD' ? undefined : content);
     });
 });
 

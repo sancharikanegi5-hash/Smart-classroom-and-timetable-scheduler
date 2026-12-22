@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "outputDirectory": "frontend",
+  "functions": {
+    "api/*.js": {
+      "includeFiles": "data/sample.json"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/sample", "destination": "/api/sample.js" },
+    { "source": "/generate", "destination": "/api/generate.js" },
+    { "source": "/api/generate", "destination": "/api/generate.js" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
+    }
+  ]
+}
